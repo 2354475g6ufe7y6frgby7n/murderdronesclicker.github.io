@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Кликер по дронам</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  #counter {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #4dc3ff;
+  }
+
+  #clicker {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.05s;
+  }
+
+  #clicker:active {
+    transform: scale(0.95);
+  }
+
+  #clicker img {
+    width: 300px;
+    border-radius: 12px;
+    border: 3px solid #4dc3ff;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="counter">0</div>
+
+<div id="clicker">
+  <img src="anime.png" alt="Кликай по мне">
+</div>
+
+<script>
+  let clicks = 0;
+  const counter = document.getElementById('counter');
+  const clicker = document.getElementById('clicker');
+
+  clicker.addEventListener('click', (event) => {
+    // Только левая кнопка мыши (код 0)
+    if (event.button === 0) {
+      clicks++;
+      counter.textContent = clicks;
+    }
+  });
+</script>
+
+</body>
+</html>
+</pre>
+
+
